@@ -18,9 +18,9 @@ public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) {
 
-        //Escena Menú
-          //Materiales
+        //MenúPrincipal
         TilePane menuPrincipal = new TilePane();
+         //Materiales
 
         Label tituloMenu = new Label("--------- MENU ---------");
         Button botonJuegoClick = new Button("Juego Clickear");
