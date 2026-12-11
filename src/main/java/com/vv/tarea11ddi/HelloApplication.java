@@ -10,9 +10,9 @@ import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
 
 public class HelloApplication extends Application {
+    private final JuegoCalcularNumero juego2 = new JuegoCalcularNumero();
     private final JuegoClickear juego1 = new JuegoClickear();
     private Scene sceneMenu;
-    private Scene sceneJuegos;
 
 
     @Override
@@ -24,16 +24,16 @@ public class HelloApplication extends Application {
 
         Label tituloMenu = new Label("--------- MENU ---------");
         Button botonJuegoClick = new Button("Juego Clickear");
-        Button calcularNumero = new Button("Juego números");
+        Button botonCalcularNumero = new Button("Juego números");
         Button piedraPapelTijera = new Button("Piedra Papel Tijera");
         Button quizPreguntas = new Button("Quiz de 5 preguntas");
 
         botonJuegoClick.setMaxWidth(Double.MAX_VALUE);
-        calcularNumero.setMaxWidth(Double.MAX_VALUE);
+        botonCalcularNumero.setMaxWidth(Double.MAX_VALUE);
         piedraPapelTijera.setMaxWidth(Double.MAX_VALUE);
         quizPreguntas.setMaxWidth(Double.MAX_VALUE);
 
-        menuPrincipal.getChildren().addAll(tituloMenu, botonJuegoClick, calcularNumero, piedraPapelTijera, quizPreguntas);
+        menuPrincipal.getChildren().addAll(tituloMenu, botonJuegoClick, botonCalcularNumero, piedraPapelTijera, quizPreguntas);
         menuPrincipal.setAlignment(Pos.CENTER);
 
         menuPrincipal.setVgap(5);
@@ -47,10 +47,13 @@ public class HelloApplication extends Application {
         stage.show();
 
         botonJuegoClick.setOnAction(e -> {
-            sceneJuegos = juego1.juego(stage, sceneMenu);
+            Scene sceneJuegos = juego1.juegoClickear(stage, sceneMenu);
             stage.setScene(sceneJuegos);
         });
 
-
+        botonCalcularNumero.setOnAction(e -> {
+            Scene sceneJuegos = juego2.calcularNumero(stage, sceneMenu);
+            stage.setScene(sceneJuegos);
+        });
     }
 }

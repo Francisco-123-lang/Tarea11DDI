@@ -17,7 +17,9 @@ public class JuegoClickear {
     private final Random random = new Random();
     private int contador = 0;
 
-    public Scene juego(Stage stage, Scene sceneMenu) {
+    public Scene juegoClickear(Stage stage, Scene sceneMenu) {
+
+        contador = 0;
 
         BorderPane root = new BorderPane();
 
@@ -53,7 +55,7 @@ public class JuegoClickear {
         juego.setOnAction(e -> {
             contadorReal.setAlignment(Pos.CENTER);
 
-            BorderPane.setMargin(juego, new Insets(random.nextInt(0, 100), random.nextInt(0, 290), random.nextInt(0, 100), random.nextInt(0, 280)));
+            BorderPane.setMargin(juego, new Insets(random.nextInt(0, 100), random.nextInt(0, 250), random.nextInt(0, 100), random.nextInt(0, 250)));
             ++contador;
 
             contadorReal.setText("Ya has dado " + contador + " clicks :P");
@@ -63,9 +65,7 @@ public class JuegoClickear {
         BorderPane.setMargin(botonesFinales, new Insets(0, 0, 20, 0));
 
 
-        menu.setOnAction(e -> {
-            stage.setScene(sceneMenu);
-        });
+        menu.setOnAction(e -> stage.setScene(sceneMenu));
 
         return new Scene(root, 600, 450);
     }
