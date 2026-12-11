@@ -19,8 +19,8 @@ public class HelloApplication extends Application {
 
         //MenúPrincipal
         TilePane menuPrincipal = new TilePane();
-         //Materiales
 
+         //Materiales
         Label tituloMenu = new Label("--------- MENU ---------");
         Button botonJuegoClick = new Button("Juego Clickear");
         Button botonCalcularNumero = new Button("Juego números");

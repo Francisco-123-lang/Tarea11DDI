@@ -46,7 +46,6 @@ public class JuegoClickear {
 
 
         //Action del botón
-
         Button juego = new Button("¡Atrápame!");
         root.setCenter(juego);
 
@@ -63,7 +62,6 @@ public class JuegoClickear {
         });
 
         BorderPane.setMargin(botonesFinales, new Insets(0, 0, 20, 0));
-
 
         menu.setOnAction(e -> stage.setScene(sceneMenu));
 
