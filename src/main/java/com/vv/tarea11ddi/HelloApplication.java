@@ -14,7 +14,6 @@ public class HelloApplication extends Application {
     private final JuegoClickear juego1 = new JuegoClickear();
     private Scene sceneMenu;
 
-
     @Override
     public void start(Stage stage) {
 
