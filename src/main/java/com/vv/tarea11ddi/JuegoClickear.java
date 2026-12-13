@@ -35,7 +35,7 @@ public class JuegoClickear {
 
         //Botones finales centrados
 
-        Button reiniciarJuego = new Button("Volver a jugar");
+        Button reiniciarJuego = new Button("Volver a empezar");
         Button menu = new Button("Menú");
         HBox botonesFinales = new HBox();
         botonesFinales.setAlignment(Pos.CENTER);
@@ -64,6 +64,12 @@ public class JuegoClickear {
         BorderPane.setMargin(botonesFinales, new Insets(0, 0, 20, 0));
 
         menu.setOnAction(e -> stage.setScene(sceneMenu));
+        
+        reiniciarJuego.setOnAction(e -> {
+            contadorReal.setText("Clickea el botón cuantas veces quieras :D");
+            contador = 0;
+            BorderPane.setMargin(juego, new Insets(0, 0, 0, 0));
+        });
 
         return new Scene(root, 600, 450);
     }

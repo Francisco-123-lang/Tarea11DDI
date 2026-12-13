@@ -40,13 +40,13 @@ public class JuegoCalcularNumero {
          //BOTONES FINAL
         Button menu = new Button("Menú");
 
-        Button reiniciar = new Button("Reiniciar");
+        Button reiniciarJuego = new Button("Volver a empezar");
 
         botonesFinal.setSpacing(10);
 
         botonesFinal.setAlignment(Pos.CENTER);
 
-        botonesFinal.getChildren().addAll(menu, reiniciar);
+        botonesFinal.getChildren().addAll(menu, reiniciarJuego);
 
 
         //BOTON ENVIAR
@@ -113,6 +113,17 @@ public class JuegoCalcularNumero {
                 contador = 0;
                 titulo.setText("Respuesta inválida, ¡llevas " + contador + " aciertos!");
             }
+        });
+
+        reiniciarJuego.setOnAction(e -> {
+            titulo.setText("¡Calcula el número correcto, si fallas empiezas de nuevo!");
+            contador = 0;
+
+            s1 = random.nextInt(0, 100);
+            s2 = random.nextInt(0, 100);
+            suma1.setText(s1 + "   +");
+            suma2.setText(Integer.toString(s2));
+            totalNumero = s1 + s2;
         });
 
         return new Scene(root, 600, 450);
