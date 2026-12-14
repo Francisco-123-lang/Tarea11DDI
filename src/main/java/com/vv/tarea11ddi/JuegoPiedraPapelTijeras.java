@@ -6,13 +6,9 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-
-import java.awt.*;
-import java.lang.invoke.VarHandle;
 import java.util.Random;
 
 public class JuegoPiedraPapelTijeras {
@@ -21,21 +17,23 @@ public class JuegoPiedraPapelTijeras {
 
 
     public Scene juegoPiedraPapelTijeras(Stage stage,Scene scene) {
-        i = random.nextInt(0, 3);
-
         //Root
+
         AnchorPane root = new AnchorPane();
 
+
+        //BotonMenu
+        TilePane guardarBotonMenu = new TilePane();
+        Button botonMenu = new Button("Menú");
+
+        guardarBotonMenu.setAlignment(Pos.BOTTOM_CENTER);
+        guardarBotonMenu.getChildren().add(botonMenu);
+        botonMenu.setAlignment(Pos.CENTER);
+
         //Respuesta
-        Label respuesta2 = new Label();
+        Label respuesta2 = new Label("¡Selecciona un botón para jugar contra la máquina!");
 
         respuesta2.setAlignment(Pos.CENTER);
-
-        HBox respuestafinal = new HBox();
-
-        respuestafinal.getChildren().add(respuesta2);
-
-        respuestafinal.setAlignment(Pos.CENTER);
 
         //Componentes jugador
 
@@ -80,12 +78,17 @@ public class JuegoPiedraPapelTijeras {
         AnchorPane.setLeftAnchor(componentesBot, 480.0);
         AnchorPane.setRightAnchor(componentesBot, 10.0);
 
-        AnchorPane.setBottomAnchor(respuestafinal,350.0);
-        AnchorPane.setTopAnchor(respuestafinal, 50.0);
-        AnchorPane.setLeftAnchor(respuestafinal, 10.0);
-        AnchorPane.setRightAnchor(respuestafinal, 10.0);
+        AnchorPane.setBottomAnchor(respuesta2,350.0);
+        AnchorPane.setTopAnchor(respuesta2, 50.0);
+        AnchorPane.setLeftAnchor(respuesta2, 10.0);
+        AnchorPane.setRightAnchor(respuesta2, 10.0);
 
-        root.getChildren().addAll(componentesJugador,respuestafinal, componentesBot);
+        AnchorPane.setBottomAnchor(guardarBotonMenu,50.0);
+        AnchorPane.setLeftAnchor(guardarBotonMenu, 10.0);
+        AnchorPane.setRightAnchor(guardarBotonMenu, 10.0);
+
+
+        root.getChildren().addAll(componentesJugador,respuesta2, componentesBot, guardarBotonMenu);
 
 
         //BotonesJuego
@@ -143,6 +146,10 @@ public class JuegoPiedraPapelTijeras {
                 }
             }
         });
+
+        //Scenes
+
+        botonMenu.setOnAction(e -> stage.setScene(scene));
 
         return new Scene(root, 600, 450);
     }
