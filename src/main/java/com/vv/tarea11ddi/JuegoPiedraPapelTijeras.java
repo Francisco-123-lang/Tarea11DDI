@@ -17,10 +17,9 @@ public class JuegoPiedraPapelTijeras {
 
 
     public Scene juegoPiedraPapelTijeras(Stage stage,Scene scene) {
+
         //Root
-
         AnchorPane root = new AnchorPane();
-
 
         //BotonMenu
         TilePane guardarBotonMenu = new TilePane();
@@ -36,7 +35,6 @@ public class JuegoPiedraPapelTijeras {
         respuesta2.setAlignment(Pos.CENTER);
 
         //Componentes jugador
-
         TilePane componentesJugador = new TilePane();
 
         Label textoJugador = new Label("Elige lo que vas a sacar: ");
@@ -56,7 +54,6 @@ public class JuegoPiedraPapelTijeras {
 
 
         //Jugador Bot
-
         VBox componentesBot = new VBox();
 
         Label textoRobot = new Label("El bot ha elegido:");
